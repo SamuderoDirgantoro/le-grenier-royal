@@ -1,0 +1,145 @@
+[gd_scene load_steps=3 format=3 uid="uid://2h6dpcstftvj"]
+
+[ext_resource type="Script" path="res://scenes/ui/panels/management_panel.gd" id="1_management"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.08, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.35, 0.4, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ManagementPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(260, 0)
+offset_left = -1.0
+offset_top = 121.0
+offset_right = 259.0
+offset_bottom = 316.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("1_management")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Management & Military"
+vertical_alignment = 1
+
+[node name="CollapseButton" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(28, 20)
+layout_mode = 2
+text = "[-]"
+
+[node name="PolicySection" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HireButton" type="Button" parent="VBox"]
+layout_mode = 2
+text = "Hire Vassal (100G)"
+
+[node name="MilitarySection" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MilitaryTitle" type="Label" parent="VBox/MilitarySection"]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(1, 0.835294, 0.309804, 1)
+theme_override_font_sizes/font_size = 12
+text = "Military Recruitment"
+
+[node name="RowMilitia" type="HBoxContainer" parent="VBox/MilitarySection"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="Label" parent="VBox/MilitarySection/RowMilitia"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Militia (100G)"
+vertical_alignment = 1
+
+[node name="Btn1" type="Button" parent="VBox/MilitarySection/RowMilitia"]
+custom_minimum_size = Vector2(32, 20)
+layout_mode = 2
+text = "1x"
+
+[node name="Btn5" type="Button" parent="VBox/MilitarySection/RowMilitia"]
+custom_minimum_size = Vector2(32, 20)
+layout_mode = 2
+text = "5x"
+
+[node name="Btn10" type="Button" parent="VBox/MilitarySection/RowMilitia"]
+custom_minimum_size = Vector2(36, 20)
+layout_mode = 2
+text = "10x"
+
+[node name="RowInfantry" type="HBoxContainer" parent="VBox/MilitarySection"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="Label" parent="VBox/MilitarySection/RowInfantry"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Infantry (500G)"
+vertical_alignment = 1
+
+[node name="Btn1" type="Button" parent="VBox/MilitarySection/RowInfantry"]
+custom_minimum_size = Vector2(32, 20)
+layout_mode = 2
+text = "1x"
+
+[node name="Btn5" type="Button" parent="VBox/MilitarySection/RowInfantry"]
+custom_minimum_size = Vector2(32, 20)
+layout_mode = 2
+text = "5x"
+
+[node name="Btn10" type="Button" parent="VBox/MilitarySection/RowInfantry"]
+custom_minimum_size = Vector2(36, 20)
+layout_mode = 2
+text = "10x"
+
+[node name="RowCavalry" type="HBoxContainer" parent="VBox/MilitarySection"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="Label" parent="VBox/MilitarySection/RowCavalry"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Cavalry (1000G)"
+vertical_alignment = 1
+
+[node name="Btn1" type="Button" parent="VBox/MilitarySection/RowCavalry"]
+custom_minimum_size = Vector2(32, 20)
+layout_mode = 2
+text = "1x"
+
+[node name="Btn5" type="Button" parent="VBox/MilitarySection/RowCavalry"]
+custom_minimum_size = Vector2(32, 20)
+layout_mode = 2
+text = "5x"
+
+[node name="Btn10" type="Button" parent="VBox/MilitarySection/RowCavalry"]
+custom_minimum_size = Vector2(36, 20)
+layout_mode = 2
+text = "10x"

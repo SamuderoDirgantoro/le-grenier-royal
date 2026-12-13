@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://qyf5huf6c7d1"
+path="res://.godot/imported/Accept My Fate - BG.mp3-9431149815973c4df321fe057e00ee2f.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Accept My Fate - BG.mp3"
+dest_files=["res://.godot/imported/Accept My Fate - BG.mp3-9431149815973c4df321fe057e00ee2f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,23 @@
+[gd_scene load_steps=7 format=3 uid="uid://bdh70xvcbrjg7"]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/panels/management_panel.tscn" id="4_management"]
+[ext_resource type="PackedScene" path="res://scenes/ui/partner_tooltip.tscn" id="5_tooltip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_uh167"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Player" parent="World" instance=ExtResource("3_player")]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="ManagementPanel" parent="UILayer" instance=ExtResource("4_management")]
+
+[node name="PartnerTooltip" parent="UILayer" instance=ExtResource("5_tooltip")]
+
+[node name="HUD" parent="." instance=ExtResource("6_uh167")]

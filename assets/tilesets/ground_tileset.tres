@@ -1,0 +1,12 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://bhqkx18qn1ujo"]
+
+[ext_resource type="Texture2D" uid="uid://dj4e8p7slwilp" path="res://assets/tilesets/ground_seamless.png" id="1_ground"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ground"]
+texture = ExtResource("1_ground")
+texture_region_size = Vector2i(384, 384)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(384, 384)
+sources/0 = SubResource("TileSetAtlasSource_ground")

@@ -1,0 +1,134 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/game_over_modal.gd" id="1_gameover"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.0470588, 0.054902, 0.0784314, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.827451, 0.686275, 0.239216, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_funfact"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.117647, 0.101961, 0.0588235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.541176, 0.443137, 0.180392, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="GameOverModal" type="CanvasLayer"]
+visible = false
+process_mode = 3
+layer = 100
+script = ExtResource("1_gameover")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.92)
+mouse_filter = 0
+
+[node name="Panel" type="PanelContainer" parent="Background"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -325.0
+offset_top = -300.0
+offset_right = 325.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(650, 600)
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/Panel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="Background/Panel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.835294, 0.309804, 1)
+theme_override_font_sizes/font_size = 24
+text = "CAMPAIGN DEBRIEF"
+horizontal_alignment = 1
+
+[node name="RankLabel" type="Label" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.298039, 0.686275, 0.313726, 1)
+theme_override_font_sizes/font_size = 18
+text = "Rank: Vanguard Commander"
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="StatGrid" type="GridContainer" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Sep2" type="HSeparator" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+
+[node name="TacticalTitle" type="Label" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.321569, 0.823529, 0.823529, 1)
+theme_override_font_sizes/font_size = 15
+text = "TACTICAL ENGAGEMENTS"
+
+[node name="CritGrid" type="GridContainer" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="FunFactBox" type="PanelContainer" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_funfact")
+
+[node name="FunFactLabel" type="RichTextLabel" parent="Background/Panel/ScrollContainer/VBox/FunFactBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 80)
+fit_content = true
+scroll_active = false
+
+[node name="RestartBtn" type="Button" parent="Background/Panel/ScrollContainer/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+theme_override_colors/font_color = Color(0.298039, 0.843137, 0.392157, 1)
+theme_override_font_sizes/font_size = 16
+text = "REDEEM CAMPAIGN"

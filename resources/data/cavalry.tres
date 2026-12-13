@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnitDef" load_steps=3 format=3 uid="uid://bojrwmj2fgjq6"]
+
+[ext_resource type="Script" path="res://resources/unit_def.gd" id="1_unitdef"]
+[ext_resource type="SpriteFrames" uid="uid://crm0qxlbf733i" path="res://assets/sprites/units/military_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_unitdef")
+type = "cavalry"
+display_name = "Cavalry"
+cost = 1000
+power = 14
+color = Color(0.05098, 0.278431, 0.631373, 1)
+size_radius = 18.0
+sprite_frames = ExtResource("2_frames")

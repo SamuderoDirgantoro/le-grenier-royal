@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://btain7401aara"]
+
+[ext_resource type="Script" path="res://scenes/ui/messenger_overlay.gd" id="1_messenger"]
+
+[node name="MessengerOverlay" type="CanvasLayer"]
+layer = 110
+script = ExtResource("1_messenger")
+
+[node name="Popup" type="TextureRect" parent="."]
+texture_filter = 1
+offset_right = 240.0
+offset_bottom = 240.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/seed_cabinet/seed_cabinet.gd" id="1_cabinet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/seed_depot.png" id="2_texture"]
+[ext_resource type="Script" path="res://scripts/utils/building_sway.gd" id="3_sway"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(80, 90)
+
+[node name="SeedCabinet" type="StaticBody2D"]
+script = ExtResource("1_cabinet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -45)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_texture")
+offset = Vector2(0, -664.5)
+scale = Vector2(0.095, 0.095)
+script = ExtResource("3_sway")

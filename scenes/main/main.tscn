@@ -1,0 +1,68 @@
+[gd_scene load_steps=18 format=3 uid="uid://bdh70xvcbrjg7"]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://d0fcn4pv7fk56" path="res://scenes/world/world.tscn" id="2_world"]
+[ext_resource type="PackedScene" uid="uid://ox7wdji6nqtv" path="res://scenes/entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://2h6dpcstftvj" path="res://scenes/ui/panels/management_panel.tscn" id="4_management"]
+[ext_resource type="PackedScene" path="res://scenes/ui/partner_tooltip.tscn" id="5_tooltip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_uh167"]
+[ext_resource type="PackedScene" path="res://scenes/ui/side_log.tscn" id="7_sidelog"]
+[ext_resource type="Script" path="res://scripts/systems/requisition_system.gd" id="8_requisition"]
+[ext_resource type="PackedScene" path="res://scenes/ui/panels/task_panel.tscn" id="9_taskpanel"]
+[ext_resource type="Script" path="res://scripts/systems/caravan_system.gd" id="10_caravan"]
+[ext_resource type="PackedScene" path="res://scenes/ui/panels/sabotage_panel.tscn" id="11_sabotagepanel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/panels/guerilla_panel.tscn" id="12_guerillapanel"]
+[ext_resource type="Script" path="res://scripts/systems/sabotage_system.gd" id="13_sabotagesystem"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over_modal.tscn" id="14_gameovermodal"]
+[ext_resource type="PackedScene" uid="uid://deagrrhk36k2c" path="res://scenes/ui/pause_menu.tscn" id="15_pausemenu"]
+[ext_resource type="Script" path="res://scenes/ui/main_menu_particles.gd" id="16_ambient"]
+[ext_resource type="PackedScene" uid="uid://btain7401aara" path="res://scenes/ui/messenger_overlay.tscn" id="17_messenger"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Player" parent="World" instance=ExtResource("3_player")]
+position = Vector2(1700, 1700)
+
+[node name="AmbientLayer" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="AmbientParticles" type="Node2D" parent="AmbientLayer"]
+script = ExtResource("16_ambient")
+
+[node name="LogLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="SideLog" parent="LogLayer" instance=ExtResource("7_sidelog")]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="ManagementPanel" parent="UILayer" instance=ExtResource("4_management")]
+
+[node name="PartnerTooltip" parent="UILayer" instance=ExtResource("5_tooltip")]
+
+[node name="TaskPanel" parent="UILayer" instance=ExtResource("9_taskpanel")]
+
+[node name="SabotagePanel" parent="UILayer" instance=ExtResource("11_sabotagepanel")]
+
+[node name="GuerillaPanel" parent="UILayer" instance=ExtResource("12_guerillapanel")]
+
+[node name="HUD" parent="." instance=ExtResource("6_uh167")]
+
+[node name="RequisitionSystem" type="Node" parent="."]
+script = ExtResource("8_requisition")
+
+[node name="CaravanSystem" type="Node" parent="."]
+script = ExtResource("10_caravan")
+
+[node name="SabotageSystem" type="Node" parent="."]
+script = ExtResource("13_sabotagesystem")
+
+[node name="GameOverModal" parent="." instance=ExtResource("14_gameovermodal")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("15_pausemenu")]
+
+[node name="MessengerOverlay" parent="." instance=ExtResource("17_messenger")]

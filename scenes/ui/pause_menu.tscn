@@ -1,0 +1,131 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1pausemenu0001"]
+
+[ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1_pause"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.0470588, 0.054902, 0.0784314, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.827451, 0.686275, 0.239216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 40
+script = ExtResource("1_pause")
+
+[node name="Dim" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Dim"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -110.0
+offset_right = 120.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause")
+
+[node name="VBox" type="VBoxContainer" parent="Dim/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Dim/Panel/VBox"]
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="ResumeBtn" type="Button" parent="Dim/Panel/VBox"]
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingsBtn" type="Button" parent="Dim/Panel/VBox"]
+layout_mode = 2
+text = "Settings"
+
+[node name="ExitBtn" type="Button" parent="Dim/Panel/VBox"]
+layout_mode = 2
+text = "Exit to Main Menu"
+
+[node name="SettingsPanel" type="PanelContainer" parent="Dim"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -170.0
+offset_right = 180.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause")
+
+[node name="VBox" type="VBoxContainer" parent="Dim/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="BGMLabel" type="Label" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+text = "BGM Volume"
+
+[node name="BGM_Slider" type="HSlider" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFXLabel" type="Label" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFX_Slider" type="HSlider" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="FullscreenCheck" type="CheckButton" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="BorderlessCheck" type="CheckButton" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+text = "Borderless"
+
+[node name="HarvestSfxCheck" type="CheckButton" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+text = "Harvest SFX"
+
+[node name="BtnCloseSettings" type="Button" parent="Dim/SettingsPanel/VBox"]
+layout_mode = 2
+text = "Close"

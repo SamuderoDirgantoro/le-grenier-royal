@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cvryrwma8von2"
+path="res://.godot/imported/Lord's Granary - BG.mp3-b1194068ae1b3062e1b4c47ab6384c76.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/Lord's Granary - BG.mp3"
+dest_files=["res://.godot/imported/Lord's Granary - BG.mp3-b1194068ae1b3062e1b4c47ab6384c76.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

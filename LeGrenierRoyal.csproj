@@ -1,0 +1,30 @@
+<Project Sdk="Godot.NET.Sdk/4.3.0">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LeGrenierRoyal</RootNamespace>
+    <AssemblyName>LeGrenierRoyal</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Godot-MCP 0.39.3 addon dependencies (from addons/godot_mcp/nuget-deps.json). -->
+  <ItemGroup>
+    <PackageReference Include="com.IvanMurzak.ReflectorNet" Version="5.5.3" />
+    <PackageReference Include="com.IvanMurzak.McpPlugin" Version="8.24.0" />
+  </ItemGroup>
+
+  <!-- Editor-only: exported games ship no RQL and no Roslyn. -->
+  <ItemGroup>
+    <PackageReference Include="com.IvanMurzak.Rql" Version="0.4.0" Condition="'$(Configuration)' != 'ExportDebug' and '$(Configuration)' != 'ExportRelease'" />
+    <PackageReference Include="com.IvanMurzak.CodeExec" Version="0.4.1" Condition="'$(Configuration)' != 'ExportDebug' and '$(Configuration)' != 'ExportRelease'" />
+    <PackageReference Include="com.IvanMurzak.CodeExec.Roslyn" Version="0.4.1" Condition="'$(Configuration)' != 'ExportDebug' and '$(Configuration)' != 'ExportRelease'" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" Condition="'$(Configuration)' != 'ExportDebug' and '$(Configuration)' != 'ExportRelease'" />
+  </ItemGroup>
+
+  <!-- The addon reads the catalog from its assembly; LogicalName must be exact. -->
+  <ItemGroup>
+    <EmbeddedResource Include="addons/godot_mcp/extensions.catalog.json" LogicalName="Godot-MCP.extensions.catalog.json" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/wagon/wagon.gd" id="1_wagon"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/units/wagon_frames.tres" id="2_frames"]
+
+[node name="Wagon" type="Node2D"]
+script = ExtResource("1_wagon")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.26, 0.26)
+sprite_frames = ExtResource("2_frames")
+animation = &"move"
+offset = Vector2(0, -160)
+
+[node name="CargoLabel" type="Label" parent="."]
+offset_left = -110.0
+offset_top = -112.0
+offset_right = 110.0
+offset_bottom = -90.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "LOADING: 0"
+horizontal_alignment = 1
+vertical_alignment = 1

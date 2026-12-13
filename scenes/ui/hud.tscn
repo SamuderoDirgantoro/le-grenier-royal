@@ -1,0 +1,211 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/war_bar.tscn" id="2_warbar"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 48.0
+grow_horizontal = 2
+custom_minimum_size = Vector2(0, 48)
+
+[node name="TopBarHBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="MoneyGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="MoneyIcon" type="Label" parent="TopBar/TopBarHBox/MoneyGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "💰"
+vertical_alignment = 1
+
+[node name="MoneyLabel" type="Label" parent="TopBar/TopBarHBox/MoneyGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0.2, 1)
+text = "1000"
+vertical_alignment = 1
+
+[node name="WheatGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="WheatIcon" type="Label" parent="TopBar/TopBarHBox/WheatGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🌾"
+vertical_alignment = 1
+
+[node name="WheatLabel" type="Label" parent="TopBar/TopBarHBox/WheatGroup"]
+layout_mode = 2
+text = "0/5"
+vertical_alignment = 1
+
+[node name="SeedsGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="SeedsIcon" type="Label" parent="TopBar/TopBarHBox/SeedsGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🌱"
+vertical_alignment = 1
+
+[node name="SeedsLabel" type="Label" parent="TopBar/TopBarHBox/SeedsGroup"]
+layout_mode = 2
+text = "25/25"
+vertical_alignment = 1
+
+[node name="GranaryGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="GranaryIcon" type="Label" parent="TopBar/TopBarHBox/GranaryGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "📦"
+vertical_alignment = 1
+
+[node name="GranaryLabel" type="Label" parent="TopBar/TopBarHBox/GranaryGroup"]
+layout_mode = 2
+text = "0"
+vertical_alignment = 1
+
+[node name="PartnersGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="PartnersIcon" type="Label" parent="TopBar/TopBarHBox/PartnersGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🤖"
+vertical_alignment = 1
+
+[node name="PartnersLabel" type="Label" parent="TopBar/TopBarHBox/PartnersGroup"]
+layout_mode = 2
+text = "1"
+vertical_alignment = 1
+
+[node name="CaravanGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="CaravanIcon" type="Label" parent="TopBar/TopBarHBox/CaravanGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "⏱️"
+vertical_alignment = 1
+
+[node name="CaravanLabel" type="Label" parent="TopBar/TopBarHBox/CaravanGroup"]
+layout_mode = 2
+text = "1:00"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DateGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="DateLabel" type="Label" parent="TopBar/TopBarHBox/DateGroup"]
+layout_mode = 2
+theme_type_variation = &"BoldLabel"
+theme_override_colors/font_color = Color(1, 0.878431, 0.2, 1)
+text = "Day 1"
+vertical_alignment = 1
+
+[node name="SpeedGroup" type="HBoxContainer" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="SpeedLabel" type="Label" parent="TopBar/TopBarHBox/SpeedGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 12
+text = "Speed:"
+vertical_alignment = 1
+
+[node name="SpeedBtn0" type="Button" parent="TopBar/TopBarHBox/SpeedGroup"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 24)
+text = "0x"
+
+[node name="SpeedBtn1" type="Button" parent="TopBar/TopBarHBox/SpeedGroup"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 24)
+text = "1x"
+
+[node name="SpeedBtn2" type="Button" parent="TopBar/TopBarHBox/SpeedGroup"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 24)
+text = "2x"
+
+[node name="SpeedBtn5" type="Button" parent="TopBar/TopBarHBox/SpeedGroup"]
+layout_mode = 2
+custom_minimum_size = Vector2(36, 24)
+text = "5x"
+
+[node name="SpeedBtn10" type="Button" parent="TopBar/TopBarHBox/SpeedGroup"]
+layout_mode = 2
+custom_minimum_size = Vector2(40, 24)
+text = "10x"
+
+[node name="BuildBtn" type="Button" parent="TopBar/TopBarHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 28)
+text = "Build: OFF"
+
+[node name="ContextHint" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -50.0
+offset_right = 420.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.78, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelToggleBtn" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -48.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+text = "📋"
+
+[node name="WarBar" parent="." instance=ExtResource("2_warbar")]

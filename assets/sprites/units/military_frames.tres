@@ -1,0 +1,63 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3 uid="uid://crm0qxlbf733i"]
+
+[ext_resource type="Texture2D" uid="uid://dgq5p7h5vd8r5" path="res://assets/sprites/unit_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cavalry_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(858, 41, 245, 415)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cavalry_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(859, 492, 245, 415)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_infantry_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(473, 93, 260, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_infantry_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(473, 558, 260, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_militia_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(86, 99, 240, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_militia_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(87, 562, 240, 300)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cavalry_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cavalry_1")
+}],
+"loop": true,
+"name": &"cavalry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_infantry_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_infantry_1")
+}],
+"loop": true,
+"name": &"infantry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_militia_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_militia_1")
+}],
+"loop": true,
+"name": &"militia",
+"speed": 5.0
+}]

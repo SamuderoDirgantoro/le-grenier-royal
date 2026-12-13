@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cx8t3em71n1ui"
+path="res://.godot/imported/Notification SFX.mp3-bfa3bb1cc58eaf2df88a8bf2d539c227.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Notification SFX.mp3"
+dest_files=["res://.godot/imported/Notification SFX.mp3-bfa3bb1cc58eaf2df88a8bf2d539c227.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
